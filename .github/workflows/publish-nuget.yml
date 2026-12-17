@@ -1,0 +1,44 @@
+name: Publish to NuGet.org
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    name: Build, Test & Push NuGet Package
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            6.0.x
+            8.0.x
+            9.0.x
+
+      - name: Restore, build & run unit tests
+        run: dotnet test tests/GetCookies.AspNetCore.Tests/GetCookies.AspNetCore.Tests.csproj -c Release
+
+      - name: Pack NuGet package
+        run: dotnet pack src/GetCookies.AspNetCore/GetCookies.AspNetCore.csproj -c Release -o ./artifacts
+
+      - name: Authenticate via NuGet Trusted Publishing (OIDC)
+        id: nuget-oidc
+        uses: NuGet/login@v1
+        with:
+          user: getia
+
+      - name: Push package to NuGet.org
+        env:
+          API_KEY: ${{ steps.nuget-oidc.outputs.NUGET_API_KEY }}
+        run: dotnet nuget push "./artifacts/*.nupkg" --api-key "$API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
