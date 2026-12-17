@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <TargetFrameworks>net6.0;net8.0;net9.0</TargetFrameworks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+
+    <!-- NuGet package properties -->
+    <PackageId>GetCookies.AspNetCore</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Getia AS</Authors>
+    <Company>Getia AS</Company>
+    <Product>GetCookies for ASP.NET Core &amp; Blazor</Product>
+    <Description>GDPR/CCPA-compliant cookie consent management and live cookie declaration for ASP.NET Core, Razor Pages, MVC, and Blazor with Google Consent Mode v2, Microsoft UET Consent Mode, CSP nonce support, TagHelpers, Blazor components, and GPC middleware.</Description>
+    <PackageTags>aspnetcore;blazor;razor;mvc;taghelper;cookie-consent;gdpr;ccpa;google-consent-mode;cmp;privacy;getcookies</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://getcookies.co</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/getplatform/getcookies-aspnetcore</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="GetCookies.AspNetCore.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\icon.png" Pack="true" PackagePath="\" Condition="Exists('..\..\icon.png')" />
+  </ItemGroup>
+
+</Project>
