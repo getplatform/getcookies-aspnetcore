@@ -10,7 +10,8 @@
 
     <!-- NuGet package properties -->
     <PackageId>GetCookies.AspNetCore</PackageId>
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
+    <PackageReleaseNotes>Replaces 1.1.0. Removes the Admin Studio tag helper, which needed a service that is not available yet. The consent banner and cookie declaration are the same as in 1.0.0.</PackageReleaseNotes>
     <Authors>Getia AS</Authors>
     <Company>Getia AS</Company>
     <Product>GetCookies for ASP.NET Core &amp; Blazor</Product>

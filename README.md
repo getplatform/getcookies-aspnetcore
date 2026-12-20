@@ -55,7 +55,7 @@ If you prefer manual placement in `_Layout.cshtml` or Blazor `App.razor`:
 
 ## Live Cookie Declaration (Paid Plans: Starter+)
 
-Embed an **always-updated legal cookie list** directly on your Privacy or Cookie Policy page so your site stays GDPR & ePrivacy compliant automatically after every scan (available on paid GetCookies plans: Starter+):
+Embed an always-up-to-date cookie declaration table/accordion directly into your Privacy or Cookie Policy page (available on paid GetCookies plans: Starter+):
 
 ```razor
 @addTagHelper *, GetCookies.AspNetCore
@@ -72,20 +72,6 @@ Embed an **always-updated legal cookie list** directly on your Privacy or Cookie
 <!-- Re-open cookie preferences button (GDPR Art. 7(3)): -->
 <getcookies-preferences-button label="Cookie settings" class="footer-cookie-btn" />
 ```
-
-## Paid Mode Admin Studio (`<getcookies-admin-studio />`)
-
-Drop the self-contained Admin Studio TagHelper into your authenticated admin settings page:
-
-```razor
-<getcookies-admin-studio />
-```
-
-- **1-Click Connect**: Captures `DomainId` and `PluginToken` (`gcpat_...`) automatically.
-- **1-Click "Match My Site's Design"** (`MatchSiteStyleAsync`): Extracts your site's palette, font, and corner radius and applies them to your live banner (Paid Mode).
-- **Custom Banner Styling** (`UpdateAppearanceAsync`): Customize colors, layout (`box|banner|bar`), position, and border radius directly from your admin page (Paid Mode).
-- **Cookie Visibility Selection** (`UpdateDeclarationSettingsAsync`): Toggle which detected cookies appear in `<getcookies-declaration />` and automatically invalidate `IMemoryCache`.
-- **Free / Unconnected Mode**: Displays a locked **Paid Mode Preview** with detected cookies and an **"Activate Paid Mode on GetCookies.co →"** CTA.
 
 ## CSP Nonce Support
 
